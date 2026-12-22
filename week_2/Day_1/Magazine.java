@@ -1,14 +1,16 @@
+package week_2.Day_1;
+
 public class Magazine extends LibraryItem
 {
     private int issueNumber;
     private String publisher;
     
-    public Magazine(String itemId, String title, String publisher, int issueNumber) {
+    public Magazine(String itemId, String title, String publisher, int issueNumber) throws InvalidIssueNumberException{
         super(itemId, title);
         this.setPublisher(publisher);
         if(issueNumber <=0)
         {
-            System.out.println("issue number cant be 0 or less than 0");
+            throw new InvalidIssueNumberException("issuenumber cant be 0 or less than 0");
         }
         else
         {
@@ -36,7 +38,7 @@ public class Magazine extends LibraryItem
         }
         else
         {
-            System.out.println("invalid paremeter");
+            throw new IllegalArgumentException("Publisher cant be Empty");
         }
     }
     

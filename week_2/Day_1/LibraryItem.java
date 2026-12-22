@@ -1,19 +1,21 @@
+package week_2.Day_1;
+
 public abstract class LibraryItem
 {
     private String itemId;
     private String title;
-    private boolean isAvalable = true;
+    private boolean isAvailable = true;
 
     public LibraryItem(String itemId, String title)
     {
-        if(!itemId.isEmpty() && !title.isEmpty())
+        if(!itemId.isEmpty())
         {
             this.itemId = itemId;
-            this.title = title;
+            this.setTitle(title);
         }
         else
         {
-            System.out.println("illigal argument");
+            throw new IllegalArgumentException("Item id cant be null");
         }
     }
 
@@ -35,18 +37,18 @@ public abstract class LibraryItem
         }
         else
         {
-            System.out.println("blank update not allowed");
+            throw new IllegalArgumentException("Title can't be empty");
         }
     }
 
     public boolean getIsAvalable()
     {
-        return this.isAvalable;
+        return this.isAvailable;
     }
 
     protected void setIsAvalable(boolean isAvalable)
     {
-        this.isAvalable = isAvalable;
+        this.isAvailable = isAvalable;
     }
 
     public abstract int lateFeeCalculation(int daysLate);

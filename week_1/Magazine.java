@@ -1,3 +1,5 @@
+import week_2.Day_1.LibraryItem;
+
 public class Magazine extends LibraryItem
 {
     private int issueNumber;

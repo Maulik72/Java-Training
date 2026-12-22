@@ -1,4 +1,6 @@
-public class Member 
+package week_2.Day_1;
+
+public class Member
 {
     private int memberId;
     private String name;
@@ -52,6 +54,10 @@ public class Member
         {
             this.maxLoanLimit++;
         }
+        if(this.maxLoanLimit > this.activeLoan)
+        {
+            throw new LoanLimitException("invalid Loan limit");
+        }
     }
 
     public void decrementMaxLoanLimit()
@@ -59,6 +65,33 @@ public class Member
         if(this.activeLoan >= 0 && this.activeLoan<this.maxLoanLimit)
         {
             this.maxLoanLimit--;
+        }
+        if(this.maxLoanLimit > this.activeLoan)
+        {
+            throw new LoanLimitException("invalid Loan limit");
+        }
+    }
+
+    public void incrementActiveLoan ()
+    {
+        if(this.activeLoan < this.maxLoanLimit) {
+            this.activeLoan++;
+        }
+        else
+        {
+            throw new LoanLimitException("loan limit exceeded");
+        }
+    }
+
+    public void decrementActiveLoan()
+    {
+        if(activeLoan >0)
+        {
+            this.activeLoan--;
+        }
+        else
+        {
+            throw new LoanLimitException("loan limite at 0");
         }
     }
 }

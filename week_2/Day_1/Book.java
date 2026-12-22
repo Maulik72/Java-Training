@@ -1,3 +1,5 @@
+package week_2.Day_1;
+
 public class Book extends LibraryItem implements Borrowable,Comparable<Book>
 {
     private String author;
@@ -53,6 +55,7 @@ public class Book extends LibraryItem implements Borrowable,Comparable<Book>
         if(super.getIsAvalable())
         {
             this.borrowedBy = m;
+            m.incrementActiveLoan();
             super.setIsAvalable(false);
         }
         else
@@ -62,7 +65,7 @@ public class Book extends LibraryItem implements Borrowable,Comparable<Book>
     }
 
     @Override
-    public boolean returnItem() 
+    public boolean returnItem(Member m)
     {
         if (this.borrowedBy == null) 
         {
@@ -71,6 +74,7 @@ public class Book extends LibraryItem implements Borrowable,Comparable<Book>
         else
         {
             this.borrowedBy = null;
+            m.decrementActiveLoan();
             super.setIsAvalable(true);
             return true;
         }
