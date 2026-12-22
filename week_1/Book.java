@@ -1,7 +1,3 @@
-import week_2.Day_1.Borrowable;
-import week_2.Day_1.LibraryItem;
-import week_2.Day_1.Member;
-
 public class Book extends LibraryItem implements Borrowable,Comparable<week_2.Day_1.Book>
 {
     private String author;

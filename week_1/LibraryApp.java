@@ -1,7 +1,3 @@
-import week_2.Day_1.Book;
-import week_2.Day_1.LibraryItem;
-import week_2.Day_1.Magazine;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
