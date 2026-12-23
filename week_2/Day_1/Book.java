@@ -88,6 +88,6 @@ public class Book extends LibraryItem implements Borrowable,Comparable<Book>
 
     @Override
     public int compareTo(Book arg0) {
-        return this.getTitle().compareToIgnoreCase(arg0.getTitle());
+        return this.getTitle().orElse("not fund").compareToIgnoreCase(arg0.getTitle().orElse("not found"));
     }
 }                   

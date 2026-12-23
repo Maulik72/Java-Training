@@ -1,5 +1,7 @@
 package week_2.Day_1;
 
+import java.util.Optional;
+
 public abstract class LibraryItem
 {
     private String itemId;
@@ -19,14 +21,14 @@ public abstract class LibraryItem
         }
     }
 
-    public String getItemId()
+    public Optional<String> getItemId()
     {
-        return this.itemId;
+        return Optional.ofNullable(this.itemId);
     }
 
-    public String getTitle()
+    public Optional<String> getTitle()
     {
-        return this.title;
+        return Optional.ofNullable(this.title);
     }
 
     public void setTitle(String title)
