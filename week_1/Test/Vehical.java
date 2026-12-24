@@ -1,14 +1,22 @@
 package week_1.Test;
 
 public abstract class Vehical {
-    private String vehicalId;
+    final private String vehicalId;
     private String vehicalName;
     private boolean isAvalable = true;
 
     public Vehical(String vehicalId, String vehicalName, boolean isAvalable)
     {
-        this.setVehicalName(vehicalName);
-        this.setAvalable(isAvalable);
+        if(vehicalId.isEmpty())
+        {
+            throw new IllegalArgumentException("Vehical id can't be empty");
+        }
+        else
+        {
+            this.vehicalId = vehicalId;
+            this.setVehicalName(vehicalName);
+            this.setAvalable(isAvalable);
+        }
     }
     public String getVehicalId() {
         return vehicalId;
@@ -22,8 +30,7 @@ public abstract class Vehical {
             this.vehicalName = vehicalName;
         }
         else{
-            System.out.println("invalid argument");
-            return;
+            throw new IllegalArgumentException("Vehical Name can not be Empty");
         }
     }
     public boolean isAvalable() {
