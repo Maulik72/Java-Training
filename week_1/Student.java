@@ -1,68 +1,96 @@
-public class Student implements Comparable<Student>
-{
+package week_1;
+public class Student {
+    private int id;
+    private String name;
+    private String course;
+    private String department;
+    private int year;
 
-    int studentId;
-    String name;
-    String course;
-    int semester;
-
-    public Student(int studentId, String name, String course, int semester)
-    {
-        this.studentId = studentId;
-        this.name = name;
-        this.course = course;
-        this.semester = semester;
+    public Student(int id, String name, String course, String department, int year) {
+        this.setId(id);
+        this.setName(name);
+        this.setCourse(course);
+        this.setDepartment(department);
+        this.setYear(year);
     }
 
-    public int getStudentId()
-    {
-        return studentId;
+    public int getId() {
+        return id;
     }
 
-    public String getName()
-    {
+    public void setId(int id) {
+        if(id <= 0)
+        {
+            throw new IllegalArgumentException("Id can't be negative or 0");
+        }
+        else
+        {
+            this.id = id;
+        }
+    }
+
+    public String getName() {
         return name;
     }
 
-    public String getCourse()
-    {
+    public void setName(String name) {
+        if(name == null || name.isBlank())
+        {
+            throw new IllegalArgumentException("Invalid name");
+        }
+        else
+        {
+            this.name = name;
+        }
+    }
+
+    public String getCourse() {
         return course;
     }
 
-    public int getSemester()
-    {
-        return semester;
+    public void setCourse(String course) {
+        if(course == null || course.isBlank())
+        {
+            throw new IllegalArgumentException("invalid course name");
+        }
+        else
+        {
+            this.course = course;
+        }
     }
 
-
-    public void setStudentId(int studentId)
-    {
-        this.studentId = studentId;
+    public String getDepartment() {
+        return department;
     }
 
-    public void setName(String name)
-    {
-        this.name = name;
+    public void setDepartment(String department) {
+        if(department == null || course.isBlank())
+        {
+            throw new IllegalArgumentException("invalid Department");
+        }
+        else
+        {
+            this.course = course;
+        }
     }
 
-    public void setCourse(String course)
-    {
-        this.course = course;
+    public int getYear() {
+        return year;
     }
 
-    public void setSemester(int semester)
-    {
-        this.semester = semester;
+    public void setYear(int year) {
+        if(year<=0 || year>10)
+        {
+            throw new IllegalArgumentException("invalid year");
+        }
+        else
+        {
+            this.year = year;
+        }
     }
 
     @Override
     public String toString() {
-        
-        return "studentId :-"+studentId+"  semester :- "+semester+" course :- "+course+" semester :- "+semester;
-    }
-
-    @Override
-    public int compareTo(Student arg0) {
-        return this.studentId-arg0.studentId;
+        return "Student Id :-"+this.id+" Student Name :-"+this.name;
     }
 }

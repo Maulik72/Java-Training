@@ -1,4 +1,8 @@
 package week_1;
+import week_1.borrow.Book;
+import week_1.borrow.LibraryItem;
+import week_1.borrow.Magazine;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
