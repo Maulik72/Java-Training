@@ -1,4 +1,8 @@
-package week_1.Test;
+package week_1.Test.rent;
+
+import week_1.Test.Customer;
+import week_1.Test.Rentable;
+
 
 public class Car extends Vehical implements Rentable, Comparable<Car>{
 

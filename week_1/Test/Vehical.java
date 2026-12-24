@@ -1,4 +1,4 @@
-package week_1.Test;
+package week_1.Test.rent;
 
 public abstract class Vehical
 {
@@ -39,7 +39,7 @@ public abstract class Vehical
         }
     }
 
-    protected  void setAvalable(boolean isAvalable) {
+    protected void setAvalable(boolean isAvalable) {
         this.isAvalable = isAvalable;
     }
 
