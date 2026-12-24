@@ -6,6 +6,7 @@ public class Customer {
     private String name;
     private int activeRent;
     private int maxRentLimit;
+    private boolean eligible = true;
 
     public int getCustomerId() {
         return customerId;
@@ -17,6 +18,9 @@ public class Customer {
         return maxRentLimit;
     }
     public int getActiveRent() {return activeRent;}
+    public boolean isEligible() {
+        return this.activeRent < this.maxRentLimit;
+    }
 
     public Customer(int customerId, String name, int activeRent ,int maxRentLimit)
     {
@@ -36,13 +40,13 @@ public class Customer {
 
     public void setName(String name)
     {
-        if(!name.isEmpty())
+        if(name == null || name.isBlank())
         {
-            this.name = name;
+            throw new IllegalArgumentException("Invalid name");
         }
         else
         {
-            throw new IllegalArgumentException("Name cant be empty");
+            this.name = name;
         }
     }
 

@@ -6,73 +6,85 @@ public class Car extends Vehical implements Rentable, Comparable<Car>{
     private String number;
     private Customer rentedBy;
 
-    public Car(String modelName, String number, Customer rentedBy, String vehicalId , String vehicalName,boolean isAvalable)
+    public Car(String modelName, String number, Customer rentedBy, String vehicalId , String vehicalName)
     {
-        super(vehicalId, vehicalName, isAvalable);
+        super(vehicalId, vehicalName);
         this.setModelName(modelName);
         this.setNumber(number);
-        this.setRentedBy(rentedBy);
+        if (rentedBy != null)
+        {
+            this.rentVehical(rentedBy);
+        }
+
     }
+
     public String getModelName() {
         return modelName;
-    }
-    public void setModelName(String modelName) {
-        if(!modelName.isEmpty())
-        {
-            this.modelName = modelName;
-        }
-        else{
-            System.out.println("invalis argument");
-            return;
-        }
     }
     public String getNumber() {
         return number;
     }
-    public void setNumber(String number) {
-        if(!number.isEmpty())
-        {
-            this.number = number;
-        }
-        else{
-            System.out.println("invalis argument");
-            return;
-        }
-    }
     public Customer getRentedBy() {
         return rentedBy;
     }
-    public void setRentedBy(Customer rentedBy) {
-        this.rentedBy = rentedBy;
+
+    public void setModelName(String modelName) {
+        if(modelName == null || modelName.isBlank())
+        {
+            throw new IllegalArgumentException("Invalid model name");
+        }
+        else{
+            this.modelName = modelName;
+        }
     }
-    @Override
-    public int rentCalculation(int days) {
-        return days*1000;
+
+    public void setNumber(String number) {
+        if(number == null || number.isBlank())
+        {
+            throw new IllegalArgumentException("Invalid Number");
+        }
+        else{
+            this.number = number;
+        }
     }
 
     @Override
-    public void rentVehical(Customer c) {
-        if(super.isAvalable())
+    public int rentCalculation(int days) {
+         if(days <= 0)
+         {
+             throw new IllegalArgumentException("Days shoould be postive");
+         }
+         else {
+             return days * 1000;
+         }
+    }
+
+    @Override
+    public boolean rentVehical(Customer c) {
+        if(super.isAvalable() && c.isEligible())
         {
             this.rentedBy = c;
             super.setAvalable(false);
+            c.setActiveRent(c.getActiveRent()+1);
+            return true;
         }
         else{
-            System.out.println("vehical not avalible");
-            return;
+            return false;
         }
         
     }
 
     @Override
-    public boolean returnVehical() {
-        if(super.isAvalable() == false)
+    public boolean returnVehical(Customer c) {
+        if(super.isAvalable() == true)
         {
             return false;
         }
         else{
             this.rentedBy = null;
-            super.setAvalable(false);
+            super.setAvalable(true);
+            c.setActiveRent(c.getActiveRent()-1);
+            return true;
         }
     }
 
