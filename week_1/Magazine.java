@@ -1,3 +1,4 @@
+package week_1;
 public class Magazine extends LibraryItem
 {
     private int issueNumber;

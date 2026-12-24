@@ -1,1 +1,0 @@
-public record L1(String name , String surname){}

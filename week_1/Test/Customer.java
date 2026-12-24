@@ -1,4 +1,4 @@
-package Test;
+package week_1.Test;
 
 public class Customer {
     private int customerId;

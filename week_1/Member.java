@@ -1,4 +1,5 @@
-public class Member 
+package week_1;
+public class Member
 {
     private int memberId;
     private String name;

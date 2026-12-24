@@ -1,4 +1,6 @@
-public class Book extends LibraryItem implements Borrowable,Comparable<week_2.Day_1.Book>
+package week_1;
+
+public class Book extends LibraryItem implements Borrowable,Comparable<Book>
 {
     private String author;
     private int pageCount;
@@ -83,7 +85,7 @@ public class Book extends LibraryItem implements Borrowable,Comparable<week_2.Da
     }
 
     @Override
-    public int compareTo(week_2.Day_1.Book arg0) {
+    public int compareTo(Book arg0) {
         return this.getTitle().compareToIgnoreCase(arg0.getTitle());
     }
 }                   
