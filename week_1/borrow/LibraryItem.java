@@ -1,5 +1,10 @@
 package week_1.borrow;
 
+/*
+An abstract class that defines structure and common behavior of the child classes
+book and magazine both are library items and they both have common property like
+id, title,and availability
+*/
 public abstract class LibraryItem
 {
     private String itemId;

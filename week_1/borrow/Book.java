@@ -4,7 +4,9 @@ package week_1.borrow;
 import week_1.Borrowable;
 import week_1.Member;
 
-public class Book extends LibraryItem implements Borrowable,Comparable<Book>
+import java.util.Comparator;
+
+public class Book extends LibraryItem implements Borrowable//,Comparable<Book>
 {
     private String author;
     private int pageCount;
@@ -97,10 +99,13 @@ public class Book extends LibraryItem implements Borrowable,Comparable<Book>
         }
     }
 
+    /*
+    left method blank internally due to doubt
+
     @Override
     public int compareTo(Book arg0) {
-        return this.getTitle().compareToIgnoreCase(arg0.getTitle());
     }
+     */
 
     @Override
     public String toString() {

@@ -31,13 +31,13 @@ public class Magazine extends LibraryItem
     }
     public void setPublisher(String publisher) 
     {
-        if(!publisher.isEmpty())
+        if(publisher == null || publisher.isBlank())
         {
-            this.publisher = publisher;
+            throw new IllegalArgumentException("Invalid publisher name");
         }
         else
         {
-            System.out.println("invalid paremeter");
+            this.publisher = publisher;
         }
     }
     

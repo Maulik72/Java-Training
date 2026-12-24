@@ -2,17 +2,10 @@ package week_1;
 import week_1.borrow.Book;
 import week_1.borrow.LibraryItem;
 import week_1.borrow.Magazine;
+import week_1.borrow.NewsPaper;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.List;
-import java.util.Random;
-import java.util.TreeSet;
+import java.util.*;
 import java.util.stream.Collectors;
-import java.util.Set;
 
 public class LibraryApp 
 {
@@ -62,7 +55,9 @@ public class LibraryApp
         }
 
         //using comparable to sort by title
-        Collections.sort(bookList);
+        //Collections.sort(bookList);
+
+        System.out.println(bookList);
 
         //using custom comparator that compares the author name
         Collections.sort(bookList, new Comparator<Book>() {
@@ -73,6 +68,8 @@ public class LibraryApp
             }
         });
 
+        System.out.println(bookList);
+
         //using custom comparator to sort by page count
         Collections.sort(bookList, new Comparator<Book>() {
             @Override
@@ -82,8 +79,19 @@ public class LibraryApp
             }
         });
 
+        System.out.println(bookList);
 
-        // liner search (slow) but works even on unsorted data
+        bookList.remove(1);
+
+        /*
+            Liner search is slower it takes O(n) time
+            Binary search is faster it takes O(logn) time
+            Binary search takes less time because data is sorted
+            and number of elements that need to be searched with each
+            iteration get half there is other searching algorithm to
+            jump sort O(logn) and trinary search gives faster search but
+            needs sorted data and multi threading in some case
+        */
         String search = "BK-049";
         boolean flag = false;
         
@@ -104,27 +112,48 @@ public class LibraryApp
             System.out.println("key not found");
         }
 
-        //method overloading example
+        //Method overriding example
         LibraryItem l1 = new Book("BK-1", "harry potter", "Jk-rowling", 700);
         LibraryItem l2 = new Magazine("MG-01", "pengiun", "artictic", 007);
 
-        System.out.println("over loded method call");
+        System.out.println("Method overriding method call");
         System.out.println(l1.lateFeeCalculation(10));
         System.out.println(l2.lateFeeCalculation(10));
 
 
         // hash map allows faster lookup insert and remove operations
+        /*
+        HashMap :- stores key-value pairs,keys are unique, values can repeat,
+        allows one null key and multiple null values,Uses put() method.
+
+        HashSet :- Stores only unique elements,No duplicate elements allowed,
+        Allows only one null value,Uses add() method.
+
+        Arraylist :- element stored in continuous memory, no Extra memory uses , inserting is time
+        and resource consuming because elements needs to be shifted, allows random access.
+
+        linked list :-elemets are not stored in continuous memory, uses extra memory to store reference
+        of next or previous node, inserting elements are less resource consuming because only reference need
+        to be changed, does not allow random access.
+        */
         Map<String,List<Book>> bookMap = new HashMap<>();
         
         bookMap = bookList.stream().collect(Collectors.groupingBy(Book::getAuthor));
 
         bookMap.forEach((key, value) -> System.out.println(key + " = " + value));
 
+        Date d = new Date();
+        NewsPaper na = new NewsPaper("NW-1","Sandesh",d,"Sandeshnews",6);
+        System.out.println(na.lateFeeCalculation(5));
         Set<Book>bookSet = new TreeSet<>();
-        Book b1 = new Book("BK-001", "HarryPotter", "J-K.rowling", 700);
-        Book b2 = b1;
-        bookSet.add(b1);
-        bookSet.add(b2);
+        for(int i = 0; i <500; i++)
+        {
+            String id = String.format("BK-%03d",i);
+            String author = authors[random.nextInt(authors.length)];
+            String baseTitle = bookTitles[random.nextInt(bookTitles.length)];
+            int page = 100 + random.nextInt(800);
+            bookSet.add(new Book(id, baseTitle, author, page));
+        }
         System.out.println(bookSet.contains(new Book("BK-002", "HarryPotter", "tolstoy",800)));
     }
 }

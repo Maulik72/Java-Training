@@ -1,3 +1,4 @@
+// Whole package named Test is part of timed Test task that's why it's names Test
 package week_1.Test;
 
 import week_1.Test.rent.Car;
