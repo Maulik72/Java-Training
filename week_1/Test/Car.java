@@ -4,20 +4,20 @@ import week_1.Test.Customer;
 import week_1.Test.Rentable;
 
 
-public class Car extends Vehical implements Rentable, Comparable<Car>{
+public class Car extends Vehicle implements Rentable, Comparable<Car>{
 
     private String modelName;
     private String number;
     private Customer rentedBy;
 
-    public Car(String modelName, String number, Customer rentedBy, String vehicalId , String vehicalName)
+    public Car(String modelName, String number, Customer rentedBy, String vehicleId, String vehicleName)
     {
-        super(vehicalId, vehicalName);
+        super(vehicleId, vehicleName);
         this.setModelName(modelName);
         this.setNumber(number);
         if (rentedBy != null)
         {
-            this.rentVehical(rentedBy);
+            this.rentVehicle(rentedBy);
         }
 
     }
@@ -56,7 +56,7 @@ public class Car extends Vehical implements Rentable, Comparable<Car>{
     public int rentCalculation(int days) {
          if(days <= 0)
          {
-             throw new IllegalArgumentException("Days shoould be postive");
+             throw new IllegalArgumentException("Days should be positive");
          }
          else {
              return days * 1000;
@@ -64,11 +64,11 @@ public class Car extends Vehical implements Rentable, Comparable<Car>{
     }
 
     @Override
-    public boolean rentVehical(Customer c) {
-        if(super.isAvalable() && c.isEligible())
+    public boolean rentVehicle(Customer c) {
+        if(super.isAvailable() && c.isEligible())
         {
             this.rentedBy = c;
-            super.setAvalable(false);
+            super.setisAvailable(false);
             c.setActiveRent(c.getActiveRent()+1);
             return true;
         }
@@ -79,14 +79,14 @@ public class Car extends Vehical implements Rentable, Comparable<Car>{
     }
 
     @Override
-    public boolean returnVehical(Customer c) {
-        if(super.isAvalable() == true)
+    public boolean returnVehicle(Customer c) {
+        if(super.isAvailable() == true)
         {
             return false;
         }
         else{
             this.rentedBy = null;
-            super.setAvalable(true);
+            super.setisAvailable(true);
             c.setActiveRent(c.getActiveRent()-1);
             return true;
         }
@@ -94,6 +94,6 @@ public class Car extends Vehical implements Rentable, Comparable<Car>{
 
     @Override
     public int compareTo(Car arg0) {
-        return super.getVehicalId().compareToIgnoreCase(arg0.getVehicalId());
+        return super.getVehicleId().compareToIgnoreCase(arg0.getVehicleId());
     }
 }

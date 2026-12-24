@@ -1,6 +1,6 @@
 package week_1.Test;
 
 public interface Rentable {
-    public boolean rentVehical(Customer c);
-    public boolean returnVehical(Customer c);
+    public boolean rentVehicle(Customer c);
+    public boolean returnVehicle(Customer c);
 }

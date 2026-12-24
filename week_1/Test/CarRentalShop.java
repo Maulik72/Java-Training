@@ -1,7 +1,7 @@
 package week_1.Test;
 
 import week_1.Test.rent.Car;
-import week_1.Test.rent.Vehical;
+import week_1.Test.rent.Vehicle;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Collections;
