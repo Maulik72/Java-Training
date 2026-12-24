@@ -1,20 +1,21 @@
-package week_1;
+package week_1.borrow;
+
 public abstract class LibraryItem
 {
     private String itemId;
     private String title;
-    private boolean isAvalable = true;
+    private boolean isAvailable = true;
 
     public LibraryItem(String itemId, String title)
     {
-        if(!itemId.isEmpty() && !title.isEmpty())
+        if(itemId == null || itemId.isBlank())
         {
-            this.itemId = itemId;
-            this.title = title;
+            throw new IllegalArgumentException("Invalid Item id");
         }
         else
         {
-            System.out.println("illigal argument");
+            this.itemId = itemId;
+            this.setTitle(title);
         }
     }
 
@@ -28,26 +29,26 @@ public abstract class LibraryItem
         return this.title;
     }
 
+    public boolean getIsAvailable()
+    {
+        return this.isAvailable;
+    }
+
     public void setTitle(String title)
     {
-        if(!title.isEmpty())
+        if(title == null || title.isBlank())
         {
-            this.title = title;
+            throw new IllegalArgumentException("invalid title");
         }
         else
         {
-            System.out.println("blank update not allowed");
+            this.title = title;
         }
     }
 
-    public boolean getIsAvalable()
+    protected void setIsAvailable(boolean isAvailable)
     {
-        return this.isAvalable;
-    }
-
-    protected void setIsAvalable(boolean isAvalable)
-    {
-        this.isAvalable = isAvalable;
+        this.isAvailable = isAvailable;
     }
 
     public abstract int lateFeeCalculation(int daysLate);

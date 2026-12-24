@@ -1,4 +1,8 @@
-package week_1;
+package week_1.borrow;
+
+
+import week_1.Borrowable;
+import week_1.Member;
 
 public class Book extends LibraryItem implements Borrowable,Comparable<Book>
 {
@@ -27,53 +31,56 @@ public class Book extends LibraryItem implements Borrowable,Comparable<Book>
 
     public void setAuthor(String author) 
     {
-        if(!author.isEmpty())
+        if(author == null || author.isBlank())
         {
-            this.author = author;
+            throw new IllegalArgumentException("Invalid author name");
         }
         else
         {
-            System.out.println("invalid type");
+            this.author = author;
         }
     }
 
     public void setPageCount(int pageCount) 
     {
-        if(!(pageCount<0))
+        if(pageCount <= 0)
+        {
+            throw new IllegalArgumentException("invalid page count");
+        }
+        else
         {
             this.pageCount = pageCount;
         }
-        else
-        {
-            System.out.println("invalid argument");
-        }
     }
 
     @Override
-    public void borrowItem (Member m) 
+    public boolean borrowItem (Member m)
     {
-        if(super.getIsAvalable())
+        if(super.getIsAvailable() && m.isEligible())
         {
             this.borrowedBy = m;
-            super.setIsAvalable(false);
+            super.setIsAvailable(false);
+            m.setActiveLoan(m.getActiveLoan()+1);
+            return  true;
         }
         else
         {
-            System.out.println("book not avalable");
+            return false;
         }
     }
 
     @Override
-    public boolean returnItem() 
+    public boolean returnItem(Member m)
     {
-        if (this.borrowedBy == null) 
+        if(super.getIsAvailable())
         {
-            return false;
+           return false;
         }
         else
         {
             this.borrowedBy = null;
-            super.setIsAvalable(true);
+            super.setIsAvailable(true);
+            m.setActiveLoan(m.getActiveLoan()-1);
             return true;
         }
     }
@@ -81,11 +88,22 @@ public class Book extends LibraryItem implements Borrowable,Comparable<Book>
     @Override
     public int lateFeeCalculation(int daysLate) 
     {
-        return daysLate*10;
+        if(daysLate < 0)
+        {
+            throw new IllegalArgumentException("invalid days count");
+        }
+        else {
+            return daysLate * 10;
+        }
     }
 
     @Override
     public int compareTo(Book arg0) {
         return this.getTitle().compareToIgnoreCase(arg0.getTitle());
     }
-}                   
+
+    @Override
+    public String toString() {
+        return "[Book ID :- "+this.getItemId()+"] [Book Title :- "+this.getTitle()+"] [Book Author Name :-"+this.getAuthor()+"]";
+    }
+}

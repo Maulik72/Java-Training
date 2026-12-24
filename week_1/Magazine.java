@@ -1,4 +1,5 @@
-package week_1;
+package week_1.borrow;
+
 public class Magazine extends LibraryItem
 {
     private int issueNumber;
