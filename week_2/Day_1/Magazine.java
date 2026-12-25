@@ -1,16 +1,19 @@
-package week_2.Day_1;
+package week_2.Day_1.borrow;
+
+import week_1.borrow.LibraryItem;
+import week_2.Day_1.InvalidIssueNumberException;
 
 public class Magazine extends LibraryItem
 {
     private int issueNumber;
     private String publisher;
-    
-    public Magazine(String itemId, String title, String publisher, int issueNumber) throws InvalidIssueNumberException{
+
+    public Magazine(String itemId, String title, String publisher, int issueNumber) throws InvalidIssueNumberException {
         super(itemId, title);
         this.setPublisher(publisher);
-        if(issueNumber <=0)
+        if(issueNumber <= 0)
         {
-            throw new InvalidIssueNumberException("issuenumber cant be 0 or less than 0");
+            throw new InvalidIssueNumberException("Invalid Issue Number");
         }
         else
         {
@@ -30,16 +33,16 @@ public class Magazine extends LibraryItem
     public String getPublisher() {
         return publisher;
     }
-    public void setPublisher(String publisher) 
+    public void setPublisher(String publisher)
     {
-        if(!publisher.isEmpty())
+        if(publisher == null || publisher.isBlank())
         {
-            this.publisher = publisher;
+            throw new IllegalArgumentException("Invalid publisher name");
         }
         else
         {
-            throw new IllegalArgumentException("Publisher cant be Empty");
+            this.publisher = publisher;
         }
     }
-    
+
 }

@@ -1,6 +1,9 @@
-package week_2.Day_1;
+package week_2.Day_1.borrow;
 
-public class Book extends LibraryItem implements Borrowable,Comparable<Book>
+import week_2.Day_1.Borrowable;
+import week_2.Day_1.Member;
+
+public class Book extends LibraryItem implements Borrowable//,Comparable<Book>
 {
     private String author;
     private int pageCount;
@@ -25,69 +28,84 @@ public class Book extends LibraryItem implements Borrowable,Comparable<Book>
         return borrowedBy;
     }
 
-    public void setAuthor(String author) 
+    public void setAuthor(String author)
     {
-        if(!author.isEmpty())
+        if(author == null || author.isBlank())
+        {
+            throw new IllegalArgumentException("Invalid author name");
+        }
+        else
         {
             this.author = author;
         }
-        else
-        {
-            System.out.println("invalid type");
-        }
     }
 
-    public void setPageCount(int pageCount) 
+    public void setPageCount(int pageCount)
     {
-        if(!(pageCount<0))
+        if(pageCount <= 0)
         {
-            this.pageCount = pageCount;
+            throw new IllegalArgumentException("invalid page count");
         }
         else
         {
-            System.out.println("invalid argument");
+            this.pageCount = pageCount;
         }
     }
 
     @Override
-    public void borrowItem (Member m) 
+    public boolean borrowItem (Member m)
     {
-        if(super.getIsAvalable())
+        if(super.getIsAvailable() && m.isEligible())
         {
             this.borrowedBy = m;
-            m.incrementActiveLoan();
-            super.setIsAvalable(false);
+            super.setIsAvailable(false);
+            m.setActiveLoan(m.getActiveLoan()+1);
+            return  true;
         }
         else
         {
-            System.out.println("book not avalable");
+            return false;
         }
     }
 
     @Override
     public boolean returnItem(Member m)
     {
-        if (this.borrowedBy == null) 
+        if(super.getIsAvailable())
         {
             return false;
         }
         else
         {
             this.borrowedBy = null;
-            m.decrementActiveLoan();
-            super.setIsAvalable(true);
+            super.setIsAvailable(true);
+            m.setActiveLoan(m.getActiveLoan()-1);
             return true;
         }
     }
 
     @Override
-    public int lateFeeCalculation(int daysLate) 
+    public int lateFeeCalculation(int daysLate)
     {
-        return daysLate*10;
+        if(daysLate < 0)
+        {
+            throw new IllegalArgumentException("invalid days count");
+        }
+        else {
+            return daysLate * 10;
+        }
     }
+
+    /*
+    left method blank internally due to doubt
 
     @Override
     public int compareTo(Book arg0) {
-        return this.getTitle().orElse("not fund").compareToIgnoreCase(arg0.getTitle().orElse("not found"));
     }
-}                   
+     */
+
+    @Override
+    public String toString() {
+        return "[Book ID :- "+this.getItemId()+"] [Book Title :- "+this.getTitle()+"] [Book Author Name :-"+this.getAuthor()+"]";
+    }
+}

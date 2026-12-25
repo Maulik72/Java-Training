@@ -9,7 +9,7 @@ public class Magazine extends LibraryItem
         this.setPublisher(publisher);
         if(issueNumber <=0)
         {
-            System.out.println("issue number cant be 0 or less than 0");
+            throw new IllegalArgumentException("Invalid issue number");
         }
         else
         {

@@ -1,5 +1,9 @@
 package week_2.Day_1;
 
+import week_2.Day_1.borrow.Book;
+import week_2.Day_1.borrow.Magazine;
+import week_2.Day_1.borrow.LibraryItem;
+
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
@@ -60,7 +64,7 @@ public class LibraryApp
             }
 
             //using comparable to sort by title
-            Collections.sort(bookList);
+            //Collections.sort(bookList);
 
             //using custom comparator that compares the author name
             Collections.sort(bookList, new Comparator<Book>() {
@@ -100,12 +104,12 @@ public class LibraryApp
             //method overloading example
             LibraryItem l1 = new Book("BK-1", "harry potter", "Jk-rowling", 700);
             try {
-                LibraryItem l2 = new Magazine("MG-01", "pengiun", "artictic", 007);
+                week_1.borrow.LibraryItem l2 = new Magazine("MG-01", "pengiun", "artictic", 007);
                 System.out.println("over loded method call");
                 System.out.println(l1.lateFeeCalculation(10));
                 System.out.println(l2.lateFeeCalculation(10));
 
-            } catch (InvalidIssueNumberException E) {
+            } catch (Exception E) {
                 System.out.println(E.getMessage());
             }
 

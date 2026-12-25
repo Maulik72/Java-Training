@@ -4,43 +4,40 @@ public class Member
 {
     private int memberId;
     private String name;
-    private int activeLoan;
+    private int activeLoan = 0;
     private int maxLoanLimit;
 
-    public Member(int memberId, String name, int activeLoan, int maxLoanLimit) 
+    public Member(int memberId, String name, int maxLoanLimit)
     {
-        this.memberId = memberId;
-        this.setName(name);
-        this.activeLoan = activeLoan;
-        this.maxLoanLimit = maxLoanLimit;
+        if(memberId <= 0)
+        {
+            throw new IllegalArgumentException("invalid member id");
+        }
+        else {
+            this.memberId = memberId;
+            this.setName(name);
+            this.setmaxLoanLimit(maxLoanLimit);
+        }
     }
 
-    public int getMemberId() 
+    public int getMemberId()
     {
         return memberId;
     }
-    public String getName() 
+
+    public String getName()
     {
         return name;
     }
-    public int getActiveLoan() 
+
+    public int getActiveLoan()
     {
         return activeLoan;
     }
-    public int getMaxLoanLimit() 
+
+    public int getMaxLoanLimit()
     {
         return maxLoanLimit;
-    }
-    public void setName(String name) 
-    {
-        if(!name.isEmpty())
-        {
-            this.name = name;
-        }
-        else
-        {
-            System.out.println("invalid argument");
-        }
     }
 
     public boolean isEligible()
@@ -48,50 +45,47 @@ public class Member
         return this.activeLoan < this.maxLoanLimit;
     }
 
-    public void incrementMaxLoanLimit()
+    public void setName(String name)
     {
-        if(this.activeLoan >= 0 && this.activeLoan<this.maxLoanLimit)
+        if(name == null || name.isBlank())
         {
-            this.maxLoanLimit++;
-        }
-        if(this.maxLoanLimit > this.activeLoan)
-        {
-            throw new LoanLimitException("invalid Loan limit");
-        }
-    }
-
-    public void decrementMaxLoanLimit()
-    {
-        if(this.activeLoan >= 0 && this.activeLoan<this.maxLoanLimit)
-        {
-            this.maxLoanLimit--;
-        }
-        if(this.maxLoanLimit > this.activeLoan)
-        {
-            throw new LoanLimitException("invalid Loan limit");
-        }
-    }
-
-    public void incrementActiveLoan ()
-    {
-        if(this.activeLoan < this.maxLoanLimit) {
-            this.activeLoan++;
+            throw  new IllegalArgumentException("invalid name");
         }
         else
         {
-            throw new LoanLimitException("loan limit exceeded");
+            this.name = name;
         }
     }
 
-    public void decrementActiveLoan()
+    public void setmaxLoanLimit(int maxLoanLimit)
     {
-        if(activeLoan >0)
+        if(maxLoanLimit <=0)
         {
-            this.activeLoan--;
+            throw new IllegalArgumentException("invalid value");
+        }
+        else if(maxLoanLimit<this.activeLoan)
+        {
+            throw new LoanLimitException("Max Loan limit can't be greater than Active Loan");
         }
         else
         {
-            throw new LoanLimitException("loan limite at 0");
+            this.maxLoanLimit = maxLoanLimit;
+        }
+    }
+
+    public void setActiveLoan(int activeLoan)
+    {
+        if(activeLoan < 0)
+        {
+            throw new IllegalArgumentException("invalid amount");
+        }
+        else if (activeLoan>this.maxLoanLimit)
+        {
+            throw new LoanLimitException("Active loan can't exceed max Loan");
+        }
+        else
+        {
+            this.activeLoan = activeLoan;
         }
     }
 }

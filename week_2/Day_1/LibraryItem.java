@@ -1,6 +1,4 @@
-package week_2.Day_1;
-
-import java.util.Optional;
+package week_2.Day_1.borrow;
 
 public abstract class LibraryItem
 {
@@ -10,47 +8,47 @@ public abstract class LibraryItem
 
     public LibraryItem(String itemId, String title)
     {
-        if(!itemId.isEmpty())
+        if(itemId == null || itemId.isBlank())
+        {
+            throw new IllegalArgumentException("Invalid Item id");
+        }
+        else
         {
             this.itemId = itemId;
             this.setTitle(title);
         }
-        else
-        {
-            throw new IllegalArgumentException("Item id cant be null");
-        }
     }
 
-    public Optional<String> getItemId()
+    public String getItemId()
     {
-        return Optional.ofNullable(this.itemId);
+        return this.itemId;
     }
 
-    public Optional<String> getTitle()
+    public String getTitle()
     {
-        return Optional.ofNullable(this.title);
+        return this.title;
     }
 
-    public void setTitle(String title)
-    {
-        if(!title.isEmpty())
-        {
-            this.title = title;
-        }
-        else
-        {
-            throw new IllegalArgumentException("Title can't be empty");
-        }
-    }
-
-    public boolean getIsAvalable()
+    public boolean getIsAvailable()
     {
         return this.isAvailable;
     }
 
-    protected void setIsAvalable(boolean isAvalable)
+    public void setTitle(String title)
     {
-        this.isAvailable = isAvalable;
+        if(title == null || title.isBlank())
+        {
+            throw new IllegalArgumentException("invalid title");
+        }
+        else
+        {
+            this.title = title;
+        }
+    }
+
+    protected void setIsAvailable(boolean isAvailable)
+    {
+        this.isAvailable = isAvailable;
     }
 
     public abstract int lateFeeCalculation(int daysLate);
