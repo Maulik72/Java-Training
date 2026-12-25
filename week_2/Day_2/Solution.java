@@ -1,5 +1,6 @@
 package week_2.Day_2;
-import week_2.Day_1.Book;
+
+import week_2.Day_1.borrow.Book;
 
 import java.util.*;
 import java.util.stream.Collector;
@@ -51,7 +52,7 @@ public class Solution {
 
         bookList.stream().sorted().forEach(System.out::println);
         Map<String,List<Book>> bookMap = bookList.stream().collect(Collectors.groupingBy(Book::getAuthor));
-        Map<Boolean, List<Book>> partBook= bookList.stream().collect(Collectors.partitioningBy(Book::getIsAvalable));
+        Map<Boolean, List<Book>> partBook= bookList.stream().collect(Collectors.partitioningBy(Book::getIsAvailable));
 
         StringFormatter f = (str) -> str.toUpperCase();
 

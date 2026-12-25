@@ -3,6 +3,8 @@ package week_2.Day_1.borrow;
 import week_2.Day_1.Borrowable;
 import week_2.Day_1.Member;
 
+import java.util.Optional;
+
 public class Book extends LibraryItem implements Borrowable//,Comparable<Book>
 {
     private String author;
@@ -24,8 +26,8 @@ public class Book extends LibraryItem implements Borrowable//,Comparable<Book>
         return pageCount;
     }
 
-    public Member getBorrowedBy() {
-        return borrowedBy;
+    public Optional<Member> getBorrowedBy() {
+        return Optional.ofNullable(this.borrowedBy);
     }
 
     public void setAuthor(String author)
