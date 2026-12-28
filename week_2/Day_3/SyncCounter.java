@@ -7,4 +7,5 @@ public class SyncCounter {
     {
         counter++;
     }
+    public int getCounter(){return counter;}
 }
