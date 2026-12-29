@@ -20,9 +20,9 @@ public class ExecutorServiceDemo {
             int numberOfTasks = 4;
             int numbersOfIncrements = 10000;
 
-            for(int i = 0; i <= numberOfTasks; i++)
+            for(int i = 0; i < numberOfTasks; i++)
             {
-                ex.submit(() -> {for(int j =0; j <= numbersOfIncrements; j++)
+                ex.submit(() -> {for(int j =0; j < numbersOfIncrements; j++)
                 {
                     counter.increment();
                 }
