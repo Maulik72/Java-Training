@@ -1,0 +1,14 @@
+File Path :- core-java-modules/core-java-concurrency-basic/src/main/java/com/baeldung/concurrent/delay/Delay.java
+
+Delay class has 1 main method and 4 user defined methods and all 4 user defined methods are private and static
+so they can be called inside same class without creating object since main method is in same class these medos can be called inside main
+
+1 :- private static void threadSleep(Integer iterations, Integer secondsToSleep) :- This Java method runs a loop a set number of times, printing the current iteration and pausing execution for a specified number of seconds on each pass. and catch block do not use break statement that keeps loop running even if thread is interrupted uses Thread.sleep(secondsToSleep * 1000); for pausing execution.
+
+2 :-   private static void timeunitSleep(Integer iterations, Integer secondsToSleep) :- This Java method runs a loop a specified number of times, printing the current iteration and pausing execution for a set number of seconds between each step. uses TimeUnit.SECONDS.sleep for pausing execution.
+
+3 :-  private static void delayedServiceTask(Integer delayInSeconds) :- uses ScheduledExecutorService to create task create a Thread and schedule the task for execution and then closes the resources shutdown() prevents new tasks from being submitted Because schedule(Runnable) returns a ScheduledFuture<?> that This method is not inspecting, any unchecked exception thrown inside Delay::someTask1 will be swallowed silently and won't show up in standard logs unless handled. method creates a new task after the previous task has finished.
+
+4 :-  private static void fixedRateServiceTask(Integer delayInSeconds) :- creates a new task and submits it to the executor every period, regardless of whether or not the previous task finished.f the calling thread is interrupted while sleeping, it restores the thread's interrupted status After 20 seconds, sf.cancel(true) stops the repeating task (interrupting it if it is currently mid-execution), and executorService.shutdown() closes the scheduler.
+
+someTask1() and someTask2() are just demon method used as reference in other method for example

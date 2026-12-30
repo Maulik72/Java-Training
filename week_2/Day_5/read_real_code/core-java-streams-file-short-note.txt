@@ -1,0 +1,34 @@
+path :- core-java-modules/core-java-streams/src/main/java/com/baeldung/stream/sum/ArithmeticUtils.java
+
+Utility class that only have one method add that adds the 2 integer value passed to it
+
+path :- core-java-modules/core-java-streams/src/main/java/com/baeldung/stream/sum/Item.java
+
+simple item class that holds item id and price and provides getter setters and constructor to initialize them
+
+path :- core-java-modules/core-java-streams/src/main/java/com/baeldung/stream/sum/StreamSumCalculator.java
+
+Key Methods & Approaches
+1) Using Stream.reduce():-
+getSumUsingCustomizedAccumulator: Sums a list using a custom helper method (ArithmeticUtils::add).
+getSumUsingJavaAccumulator: Uses Java's built-in Integer::sum method reference.
+getSumUsingReduce: Uses a simple lambda expression (a, b) -> a + b.
+
+2)Using Collectors & Primitive Streams:-
+getSumUsingCollect: Uses Collectors.summingInt() inside a .collect() operation.
+getSumUsingSum: Converts the stream of Integer objects into a primitive IntStream via .mapToInt() and calls .sum() (generally the cleanest and most performant approach).
+
+3)Summing from Other Data Structures:-
+getSumOfMapValues: Extracts the values from a Map and sums them using an IntStream.
+getSumIntegersFromString: Splits a space-separated string, filters out non-numeric words using regex (\\d+), parses the valid numbers, and sums them up.
+
+path :- core-java-modules/core-java-streams/src/main/java/com/baeldung/stream/sum/StreamSumCalculatorWithObject.java
+
+The StreamSumCalculatorWithObject class demonstrates five different ways to sum a specific numeric field (price) from a list of custom objects (Item) using the Java Stream.
+
+Every method follows a similar pipeline:- convert the list into a stream, extract the price from each Item, and aggregate the values into a total sum.
+getSumUsingCustomizedAccumulator:- Uses Stream.reduce() with a custom utility method reference (ArithmeticUtils::add) to combine elements starting from an identity value of 0.
+getSumUsingJavaAccumulator:- Uses Stream.reduce() paired with Java's built-in Integer::sum method reference for cleaner code without needing custom helper methods.
+getSumUsingReduce:- Uses Stream.reduce() with an explicit lambda expression (a, b) -> a + b to define the addition logic inline.
+getSumUsingCollect:- Uses Stream.collect() alongside the Collectors.summingInt() collector, unboxing each Integer to a primitive int during aggregation.
+getSumUsingSum:- Converts the object stream directly into a primitive IntStream via mapToInt() and calls the specialized .sum() terminal operation.
