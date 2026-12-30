@@ -6,7 +6,7 @@ public class JdbcExample {
 
     private static final String URL = "jdbc:mysql://localhost:3306/day4_demo";
     private static final String USER_NAME = "root";
-    private static final String PASSWORD = "password";
+    private static final String PASSWORD = "mysql";
 
     public static void main(String[] args) throws ClassNotFoundException {
         Class.forName("com.mysql.cj.jdbc.Driver");
@@ -46,7 +46,7 @@ public class JdbcExample {
 
     private static void insertUser (Connection con ,String name, String email) throws SQLException
     {
-        String sql = "INSERT INT users (name, email) VALUES(?, ?)";
+        String sql = "INSERT INTO users (name, email) VALUES(?, ?)";
         try(PreparedStatement pstmt = con.prepareStatement(sql))
         {
             pstmt.setString(1,name);
