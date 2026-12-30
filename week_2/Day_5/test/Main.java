@@ -32,7 +32,7 @@ public class Main {
                     .map(e -> new Employee(e.id(), e.name(),e.department(),e.salary()*1.10))
                     .toList();
 
-            System.out.println("\n-- Giving 10% ise to Engineering staff under 60,000 ---");
+            System.out.println("\n-- Giving 10% rise to Engineering staff under 60,000 ---");
 
             runConcurrently(eligibleForRise, emp ->{
                 System.out.println("updating" + emp.name()+"on"+Thread.currentThread());
@@ -70,7 +70,7 @@ public class Main {
         catch (InterruptedException e)
         {
             Thread.currentThread().interrupt();
-            throw new RuntimeException("Execution was intruppted",e);
+            throw new RuntimeException("Execution was interrupted",e);
         }
         catch (ExecutionException e)
         {

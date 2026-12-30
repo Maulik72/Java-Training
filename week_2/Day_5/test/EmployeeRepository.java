@@ -8,7 +8,7 @@ public class EmployeeRepository {
 
     private static final String URL = "jdbc:mysql://localhost:3306/day4_demo";
     private static final String USER_NAME = "root";
-    private static final String PASSWORD = "password";
+    private static final String PASSWORD = "mysql";
 
     private Connection getConnection () throws SQLException
     {
@@ -59,7 +59,7 @@ public class EmployeeRepository {
 
     public List<Employee> findAll()
     {
-        String sql = "SELECT * FROM employee";
+        String sql = "SELECT * FROM employees";
         List<Employee> employees = new ArrayList<>();
         try(Connection  con = getConnection();
             PreparedStatement Query = con.prepareStatement(sql))
